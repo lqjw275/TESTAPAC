@@ -165,7 +165,7 @@ td.positive{color:var(--green)}td.negative{color:var(--red)}
     <div class="chart-container"><canvas id="interestRateChart"></canvas></div>
     <h3 class="table-title" id="irTableTitle">Latest 12 Months</h3>
     <div class="table-wrapper" id="interestRateTable"><div class="empty-msg">Loading...</div></div>
-    <p class="note">Source: FRED (OECD). JP/AU/KR/ID = central bank policy rate. SG/PH/VN/MY = 3-month interbank rate.</p>
+    <p class="note">Source: FRED — JP/AU/KR use OECD 3-month interbank rate (current through 2026). ID/SG/PH/MY/VN use IMF policy rate. Some countries may have limited coverage.</p>
   </div>
 
   <!-- GDP -->
@@ -197,11 +197,18 @@ const WB='SGP;JPN;AUS;KOR;IDN;PHL;VNM;MYS';
 const CODES=Object.keys(C);
 
 // FRED: Interest rate series
+// IR3TIB01 = 3-month interbank (OECD, current through 2025-2026)
+// INTDSR = IMF discount/policy rate (covers non-OECD countries)
+// IRSTCB01 series were discontinued Dec 2023 — do NOT use
 const FRED_IR={
-  SGP:{id:'IR3TIB01SGM156N',type:'Interbank 3M'},JPN:{id:'IRSTCB01JPM156N',type:'Central Bank'},
-  AUS:{id:'IRSTCB01AUM156N',type:'Central Bank'},KOR:{id:'IRSTCB01KRM156N',type:'Central Bank'},
-  IDN:{id:'IRSTCB01IDM156N',type:'Central Bank'},PHL:{id:'IR3TIB01PHM156N',type:'Interbank 3M'},
-  VNM:{id:'IR3TIB01VNM156N',type:'Interbank 3M'},MYS:{id:'IR3TIB01MYM156N',type:'Interbank 3M'},
+  JPN:{id:'IR3TIB01JPM156N',type:'3M Interbank'},
+  AUS:{id:'IR3TIB01AUM156N',type:'3M Interbank'},
+  KOR:{id:'IR3TIB01KRM156N',type:'3M Interbank'},
+  IDN:{id:'INTDSRIDM193N',type:'IMF Policy Rate'},
+  SGP:{id:'INTDSRSGM193N',type:'IMF Policy Rate'},
+  PHL:{id:'INTDSRPHM193N',type:'IMF Policy Rate'},
+  MYS:{id:'INTDSRMYM193N',type:'IMF Policy Rate'},
+  VNM:{id:'INTDSRVNM193N',type:'IMF Policy Rate'},
 };
 
 // FRED: Monthly CPI inflation (YoY growth rate from OECD)
